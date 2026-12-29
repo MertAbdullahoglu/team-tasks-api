@@ -1,0 +1,59 @@
+@startuml
+!include style.puml
+allowmixing
+hide circle
+hide methods
+left to right direction
+skinparam nodesep 40
+skinparam ranksep 35
+
+entity User {
+  * Id : int <<PK>>
+  --
+  * Name : string
+  * Role : UserRole
+}
+
+entity TaskItem {
+  * Id : int <<PK>>
+  --
+  * Title : string
+  * Priority : TaskPriority
+  * DueDate : DateOnly
+  * Status : TaskItemStatus
+  * AssigneeId : int <<FK>>
+}
+
+entity SubTask {
+  * Id : int <<PK>>
+  --
+  * TaskItemId : int <<FK>>
+  * Title : string
+  * IsCompleted : bool
+}
+
+entity StatusChange {
+  * Id : int <<PK>>
+  --
+  * TaskItemId : int <<FK>>
+  * ChangedById : int <<FK>>
+  * FromStatus : TaskItemStatus
+  * ToStatus : TaskItemStatus
+  * ChangedAt : DateTime
+}
+
+' Relation names are separate labels so they sit in the middle of the lines.
+label "atanan kişi" as assignee
+label "değiştiren kişi" as changer
+label "alt görevler" as subTasks
+label "durum geçmişi" as history
+
+User ||-- assignee
+assignee --o{ TaskItem
+TaskItem ||-- subTasks
+subTasks --o{ SubTask
+TaskItem ||-- history
+history --o{ StatusChange
+User ||-- changer
+changer --o{ StatusChange
+@enduml

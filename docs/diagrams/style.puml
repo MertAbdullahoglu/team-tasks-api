@@ -1,0 +1,32 @@
+@startuml
+' Shared look for all diagrams.
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam roundCorner 8
+skinparam defaultFontName Segoe UI
+skinparam defaultFontSize 13
+skinparam ArrowColor #475569
+skinparam ArrowFontColor #334155
+
+skinparam class {
+  BackgroundColor #F8FAFC
+  HeaderBackgroundColor #DBEAFE
+  BorderColor #3B82F6
+}
+
+skinparam state {
+  BackgroundColor #DBEAFE
+  BorderColor #3B82F6
+  StartColor #334155
+  EndColor #334155
+}
+
+skinparam activity {
+  BackgroundColor #F8FAFC
+  BorderColor #3B82F6
+  DiamondBackgroundColor #DBEAFE
+  DiamondBorderColor #3B82F6
+  StartColor #334155
+  EndColor #334155
+}
+@enduml

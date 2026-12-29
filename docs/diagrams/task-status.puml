@@ -1,0 +1,14 @@
+@startuml
+!include style.puml
+hide empty description
+left to right direction
+
+state "To Do" as ToDo
+state "In Progress" as InProgress
+state Done
+
+[*] --> ToDo : oluştur
+ToDo --> InProgress : başlat\n[atanan kişinin 3'ten az\naktif görevi var]
+InProgress --> Done : bitir\n[bütün alt görevler\ntamamlandı]
+Done --> [*]
+@enduml

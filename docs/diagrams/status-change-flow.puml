@@ -1,0 +1,26 @@
+@startuml
+!include style.puml
+!pragma useVerticalIf on
+
+start
+:Durum değiştirme isteği;
+if (Kullanıcı biliniyor mu?) then (hayır)
+  :401 Unauthorized; <<#FEE2E2>>
+  stop
+(evet) elseif (Görev var mı?) then (hayır)
+  :404 Not Found; <<#FEE2E2>>
+  stop
+(evet) elseif (Atanan kişi veya yönetici mi?) then (hayır)
+  :403 Forbidden; <<#FEE2E2>>
+  stop
+(evet) elseif (Sıradaki duruma mı geçiyor?) then (hayır)
+  :409 Conflict; <<#FEE2E2>>
+  stop
+(evet) elseif (Geçişin şartı sağlanıyor mu?) then (hayır)
+  :409 Conflict; <<#FEE2E2>>
+  stop
+else (evet)
+endif
+:Durum değişir ve geçmişe kaydedilir; <<#DCFCE7>>
+stop
+@enduml
