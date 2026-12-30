@@ -10,3 +10,52 @@ GET {{host}}/api/users
 ### Unknown user (401)
 GET {{host}}/api/users
 X-User-Id: 99
+
+### Create a task for Mehmet (201)
+POST {{host}}/api/tasks
+X-User-Id: 1
+Content-Type: application/json
+
+{
+  "title": "Prepare the release notes",
+  "assigneeId": 2,
+  "priority": "High",
+  "dueDate": "2027-01-15"
+}
+
+### List tasks: first page, filtered by status and assignee (200)
+GET {{host}}/api/tasks?status=ToDo&assigneeId=2&page=1&pageSize=10
+X-User-Id: 2
+
+### Get one task with its subtasks (200)
+GET {{host}}/api/tasks/1
+X-User-Id: 2
+
+### Update a task (200)
+PUT {{host}}/api/tasks/1
+X-User-Id: 3
+Content-Type: application/json
+
+{
+  "title": "Prepare and publish the release notes",
+  "assigneeId": 2,
+  "priority": "Medium",
+  "dueDate": "2027-01-20"
+}
+
+### Add a subtask (201)
+POST {{host}}/api/tasks/1/subtasks
+X-User-Id: 2
+Content-Type: application/json
+
+{
+  "title": "Collect the changes"
+}
+
+### Complete a subtask (200)
+POST {{host}}/api/tasks/1/subtasks/1/complete
+X-User-Id: 2
+
+### Delete a task (204)
+DELETE {{host}}/api/tasks/1
+X-User-Id: 2
