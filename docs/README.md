@@ -4,6 +4,14 @@
 
 ![Veri modeli](diagrams/data-model.svg)
 
+## Kod yapısı
+
+Bir görev isteği yukarıdan aşağıya ilerler. Reddedilirse sağdaki yoldan hata cevabına dönüşür.
+
+![Kod yapısı](diagrams/code-structure.svg)
+
+`UsersController` yalnızca kullanıcıları listelediği için servis kullanmadan doğrudan `AppDbContext`'e gider.
+
 ## Görev durumları
 
 Okların üstünde yapılan işlem, köşeli parantez içinde ise şartı yazar. Görevler geri taşınamaz.

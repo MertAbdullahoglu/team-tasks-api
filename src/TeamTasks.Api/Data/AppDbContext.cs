@@ -20,6 +20,8 @@ namespace TeamTasks.Api.Data
             configuration.Properties<UserRole>().HaveConversion<string>();
             configuration.Properties<TaskPriority>().HaveConversion<string>();
             configuration.Properties<TaskItemStatus>().HaveConversion<string>();
+
+            configuration.Properties<DateTime>().HaveConversion<UtcDateTimeConverter>();
         }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)

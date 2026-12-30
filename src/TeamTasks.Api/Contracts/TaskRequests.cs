@@ -14,6 +14,9 @@ namespace TeamTasks.Api.Contracts
     public record AddSubTaskRequest(
         [Required, MaxLength(200)] string? Title);
 
+    public record ChangeStatusRequest(
+        [Required] TaskItemStatus? Status);
+
     public record TaskListQuery(
         TaskItemStatus? Status,
         int? AssigneeId,

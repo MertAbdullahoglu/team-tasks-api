@@ -1,0 +1,38 @@
+@startuml
+!include style.puml
+top to bottom direction
+skinparam nodesep 50
+skinparam ranksep 45
+skinparam rectangle {
+  BackgroundColor #F8FAFC
+  BorderColor #3B82F6
+}
+skinparam database {
+  BackgroundColor #DBEAFE
+  BorderColor #3B82F6
+}
+
+rectangle "HTTP isteği" as request #FFFFFF
+rectangle "**CurrentUserMiddleware**\nX-User-Id ile kullanıcıyı bulur" as middleware
+rectangle "**CurrentUser**\nisteği yapan kişi" as currentUser
+rectangle "**TasksController**\nadresleri karşılar" as controllers
+rectangle "**Contracts**\nistek ve cevap biçimleri" as contracts
+rectangle "**TaskService**\ngörev işlemleri ve iş kuralları" as service
+rectangle "**ApiException**\nkod ve ret nedeni" as exception #FEE2E2
+rectangle "**ApiExceptionHandler**\nhatayı cevaba çevirir" as handler #FEE2E2
+rectangle "**AppDbContext**\nMigrations" as db
+rectangle "**Models**\nUser, TaskItem, SubTask, StatusChange" as models
+database "SQLite" as sqlite
+
+request --> middleware
+middleware --> controllers : kullanıcı bulundu
+middleware -left-> currentUser : doldurur
+controllers --> service : işi verir
+controllers -left-> contracts : alır ve döner
+service -up-> currentUser : kim istiyor?
+service --> db : okur ve kaydeder
+service -right-> exception : reddederse
+exception -up-> handler : yakalanır
+db --> sqlite
+db -left-> models : tablolara eşler
+@enduml

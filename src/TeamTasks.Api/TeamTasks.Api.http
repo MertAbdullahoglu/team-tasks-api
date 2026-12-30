@@ -56,6 +56,46 @@ Content-Type: application/json
 POST {{host}}/api/tasks/1/subtasks/1/complete
 X-User-Id: 2
 
+### Zeynep cannot start Mehmet's task (403)
+POST {{host}}/api/tasks/1/status-changes
+X-User-Id: 3
+Content-Type: application/json
+
+{
+  "status": "InProgress"
+}
+
+### A task cannot skip In Progress (409 while the task is ToDo)
+POST {{host}}/api/tasks/1/status-changes
+X-User-Id: 2
+Content-Type: application/json
+
+{
+  "status": "Done"
+}
+
+### Mehmet starts his task (201)
+POST {{host}}/api/tasks/1/status-changes
+X-User-Id: 2
+Content-Type: application/json
+
+{
+  "status": "InProgress"
+}
+
+### The manager finishes the task (201)
+POST {{host}}/api/tasks/1/status-changes
+X-User-Id: 1
+Content-Type: application/json
+
+{
+  "status": "Done"
+}
+
+### Status history of a task (200)
+GET {{host}}/api/tasks/1/status-changes
+X-User-Id: 2
+
 ### Delete a task (204)
 DELETE {{host}}/api/tasks/1
 X-User-Id: 2

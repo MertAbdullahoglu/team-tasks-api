@@ -59,5 +59,18 @@ namespace TeamTasks.Api.Controllers
         {
             return await _taskService.CompleteSubTaskAsync(id, subTaskId);
         }
+
+        [HttpPost("{id}/status-changes")]
+        public async Task<ActionResult<StatusChangeResponse>> ChangeStatus(int id, ChangeStatusRequest request)
+        {
+            var change = await _taskService.ChangeStatusAsync(id, request.Status!.Value);
+            return CreatedAtAction(nameof(GetStatusChanges), new { id }, change);
+        }
+
+        [HttpGet("{id}/status-changes")]
+        public async Task<List<StatusChangeResponse>> GetStatusChanges(int id)
+        {
+            return await _taskService.GetStatusChangesAsync(id);
+        }
     }
 }
