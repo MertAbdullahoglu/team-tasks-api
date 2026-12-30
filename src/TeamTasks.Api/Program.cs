@@ -12,6 +12,7 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 
 builder.Services.AddScoped<CurrentUser>();
 builder.Services.AddScoped<TaskService>();
+builder.Services.AddScoped<ReportService>();
 
 // Enums are sent and received as text, for example "Manager" instead of 1.
 builder.Services.AddControllers()
@@ -30,7 +31,16 @@ var app = builder.Build();
 // Creates the database and the four initial users on the first run.
 using (var scope = app.Services.CreateScope())
 {
-    scope.ServiceProvider.GetRequiredService<AppDbContext>().Database.Migrate();
+    var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    db.Database.Migrate();
+
+    // "dotnet run -- seed" adds sample tasks and exits without starting the API.
+    if (args.Contains("seed"))
+    {
+        SampleDataSeeder.AddTasks(db, count: 10_000);
+        Console.WriteLine($"Sample tasks added. Total tasks: {db.Tasks.Count()}");
+        return;
+    }
 }
 
 app.UseExceptionHandler();

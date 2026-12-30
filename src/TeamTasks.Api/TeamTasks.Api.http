@@ -99,3 +99,7 @@ X-User-Id: 2
 ### Delete a task (204)
 DELETE {{host}}/api/tasks/1
 X-User-Id: 2
+
+### Workload report (200)
+GET {{host}}/api/reports/workload
+X-User-Id: 1

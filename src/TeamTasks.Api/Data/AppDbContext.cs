@@ -32,6 +32,13 @@ namespace TeamTasks.Api.Data
                 new User { Id = 3, Name = "Zeynep", Role = UserRole.Member },
                 new User { Id = 4, Name = "Can", Role = UserRole.Member });
 
+            // These indexes contain every column the workload report reads from the two tables.
+            modelBuilder.Entity<TaskItem>()
+                .HasIndex(task => new { task.AssigneeId, task.Status, task.DueDate });
+
+            modelBuilder.Entity<StatusChange>()
+                .HasIndex(change => new { change.TaskItemId, change.ToStatus, change.ChangedAt });
+
             // Task'i olan kullanıcı silinemez
             modelBuilder.Entity<TaskItem>()
                 .HasOne(task => task.Assignee)

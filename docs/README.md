@@ -12,6 +12,8 @@ Bir görev isteği yukarıdan aşağıya ilerler. Reddedilirse sağdaki yoldan h
 
 `UsersController` yalnızca kullanıcıları listelediği için servis kullanmadan doğrudan `AppDbContext`'e gider.
 
+İş yükü raporu da aynı yolu `ReportsController` ve `ReportService` ile izler.
+
 ## Görev durumları
 
 Okların üstünde yapılan işlem, köşeli parantez içinde ise şartı yazar. Görevler geri taşınamaz.
