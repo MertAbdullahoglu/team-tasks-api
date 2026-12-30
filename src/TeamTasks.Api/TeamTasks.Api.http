@@ -1,3 +1,12 @@
-@TeamTasks.Api_HostAddress = http://localhost:5164
+@host = http://localhost:5164
 
+### List users as Mehmet (200)
+GET {{host}}/api/users
+X-User-Id: 2
 
+### No user header (401)
+GET {{host}}/api/users
+
+### Unknown user (401)
+GET {{host}}/api/users
+X-User-Id: 99

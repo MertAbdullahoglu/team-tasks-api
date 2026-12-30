@@ -485,3 +485,8 @@ $RECYCLE.BIN/
 
 # Additional files
 Staj_Vaka_Calismasi_Backend.pdf
+
+# Local SQLite database
+*.db
+*.db-shm
+*.db-wal
