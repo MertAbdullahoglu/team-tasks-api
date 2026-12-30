@@ -13,7 +13,8 @@ namespace TeamTasks.Api.Services
             _db = db;
         }
 
-        // Written in SQL because EF Core cannot translate the average of a time difference for SQLite.
+        // Written in SQL because EF Core cannot translate (finished - started).TotalHours for SQLite,
+        // and one query with joins is easier to read here than the LINQ workaround.
         // LEFT JOIN keeps the users who have no tasks.
         // A task starts once and finishes once, so joining its history twice does not repeat the task.
         public async Task<List<WorkloadResponse>> GetWorkloadAsync()
